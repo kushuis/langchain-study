@@ -19,9 +19,42 @@
 
 ## 运行环境
 
+### 1. 安装依赖
+
 ```bash
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+```
+
+### 2. 配置月之暗面API Key
+
+需要调用Kimi的示例运行前，请在项目根目录创建 `.env` 文件：
+
+```text
+langchain-study/
+├── .env
+├── lessons/
+├── notes/
+└── tests/
+```
+
+在 `.env` 中填写从月之暗面开放平台获取的API Key：
+
+```env
+MOONSHOT_API_KEY=请替换成你的月之暗面API_Key
+```
+
+`.env` 已加入 `.gitignore`。请勿把真实API Key写入源码、README、测试文件或提交到GitHub。如果Key曾经被公开提交，应立即在月之暗面开放平台将其作废并重新创建。
+
+不调用真实模型的Fake Model自动化测试不需要配置API Key：
+
+```bash
+pytest -q
+```
+
+### 3. 运行课程示例
+
+```bash
 python lessons/architecture.py
 python lessons/model_and_messages.py
 python -m lessons.runnable_invocation --mode invoke
